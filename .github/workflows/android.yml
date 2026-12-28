@@ -21,28 +21,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Cache Gradle
-        uses: actions/cache@v4
+      - name: Setup Gradle (instala o Gradle no runner, sem depender do wrapper local)
+        uses: gradle/actions/setup-gradle@v3
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}
-
-      - name: Verificar presença do Gradle Wrapper
-        run: |
-          if [ ! -f "./gradlew" ] || [ ! -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
-            echo "ERRO: gradlew ou gradle-wrapper.jar não encontrados no repositório."
-            echo "Rode localmente: gradle wrapper --gradle-version 8.5"
-            echo "E faça commit de: gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar, gradle/wrapper/gradle-wrapper.properties"
-            exit 1
-          fi
-
-      - name: Tornar gradlew executável
-        run: chmod +x ./gradlew
+          gradle-version: 8.5
 
       - name: Build do APK (debug)
-        run: ./gradlew assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload do APK como artefato
         uses: actions/upload-artifact@v4
