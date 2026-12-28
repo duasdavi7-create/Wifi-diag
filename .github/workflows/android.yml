@@ -29,6 +29,15 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}
 
+      - name: Verificar presença do Gradle Wrapper
+        run: |
+          if [ ! -f "./gradlew" ] || [ ! -f "./gradle/wrapper/gradle-wrapper.jar" ]; then
+            echo "ERRO: gradlew ou gradle-wrapper.jar não encontrados no repositório."
+            echo "Rode localmente: gradle wrapper --gradle-version 8.5"
+            echo "E faça commit de: gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar, gradle/wrapper/gradle-wrapper.properties"
+            exit 1
+          fi
+
       - name: Tornar gradlew executável
         run: chmod +x ./gradlew
 
